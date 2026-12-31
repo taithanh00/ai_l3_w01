@@ -1,0 +1,5 @@
+{
+  "id": "T-101",
+  "title": "limit=0 vẫn trả về dữ liệu",
+  "body": "Gọi GET /orders với limit=0 thì API trả về cả 5 đơn, mã 200. Đúng ra limit=0 phải trả danh sách rỗng, mã 200. Lần nào cũng bị."
+}

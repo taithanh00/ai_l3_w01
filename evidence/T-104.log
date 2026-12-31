@@ -1,0 +1,6 @@
+Ticket T-104: Xin thêm xuất Excel
+Bên kế toán muốn có nút xuất danh sách đơn ra Excel cuối tháng. Hiện chưa có tính năng này.
+
+bước 1 phân loại (1662 token): {"type": "not_a_bug", "confidence": 0.97, "summary": "Khách hàng yêu cầu thêm tính năng xuất danh sách đơn ra Excel cuối tháng cho bộ phận kế toán. Đây là yêu cầu tính năng mới, không phải lỗi API.", "endpoint": null, "steps": "Không áp dụng", "expected": "Không áp dụng (yêu cầu tính năng mới)", "actual": "Hiện chưa có tính năng xuất danh sách đơn ra Excel"}
+cổng 1: QUA. Định tuyến: not_a_bug, confidence 0.97 -> reply
+-> replied: Không phải lỗi: Khách hàng yêu cầu thêm tính năng xuất danh sách đơn ra Excel cuối tháng cho bộ phận kế toán. Đây là yêu cầu tính năng mới, không phải lỗi API.

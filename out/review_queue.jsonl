@@ -1,0 +1,3 @@
+{"ticket": "T-102", "stopped_at": "định tuyến", "reason": "uncertain, confidence 0.95: Ticket chỉ nêu 'App bị lỗi' và yêu cầu sửa gấp, không có bước tái hiện, kết quả mong đợi, kết quả thực tế hay endpoint liên quan."}
+{"ticket": "T-105", "stopped_at": "cổng 2b chạy thử", "reason": "test pass trên code hiện tại, tức là KHÔNG tái hiện được lỗi trong ticket (1 passed in 0.01s)"}
+{"ticket": "T-101", "stopped_at": "cổng 1", "reason": "type 'backend_problem' không có trong danh mục ('bug_api', 'bug_ui', 'not_a_bug', 'uncertain')"}

@@ -1,0 +1,19 @@
+Ticket T-101: limit=0 vẫn trả về dữ liệu
+Gọi GET /orders với limit=0 thì API trả về cả 5 đơn, mã 200. Đúng ra limit=0 phải trả danh sách rỗng, mã 200. Lần nào cũng bị.
+
+bước 1 phân loại (1750 token): {"type": "bug_api", "confidence": 0.85, "summary": "GET /orders với limit=0 trả về 5 đơn hàng thay vì danh sách rỗng.", "endpoint": "GET /orders", "steps": "Gọi GET /orders với tham số limit=0.", "expected": "Mã 200 với danh sách rỗng.", "actual": "Mã 200 với 5 đơn hàng. Lỗi xảy ra mọi lần gọi."}
+cổng 1: QUA. Định tuyến: bug_api, confidence 0.85 -> generate_test
+bước 2 viết test (1568 token):
+```python
+from shop.api import request
+
+
+def test_get_orders_limit_zero_returns_empty_list():
+    status, body = request("GET", "/orders", {"limit": 0})
+    assert status == 200
+    assert isinstance(body, list)
+    assert len(body) == 0
+```
+cổng 2a đọc code: QUA
+cổng 2b chạy thử: QUA, test bắt được lỗi (1 failed in 0.02s)
+-> test_created: tests/tickets/test_t_101.py

@@ -1,0 +1,6 @@
+Ticket T-103: Nút thanh toán bị che trên điện thoại
+Mở trang giỏ hàng trên iPhone SE, màn hình dọc. Thanh menu dưới cùng đè lên nút Thanh toán nên không bấm được. Mong đợi: nút nằm phía trên menu.
+
+bước 1 phân loại (1780 token): {"type": "bug_ui", "confidence": 0.92, "summary": "Trên iPhone SE (màn hình dọc), thanh menu dưới cùng đè lên nút Thanh toán ở trang giỏ hàng, khiến người dùng không bấm được nút.", "endpoint": null, "steps": "Mở trang giỏ hàng trên iPhone SE ở chế độ màn hình dọc.", "expected": "Nút Thanh toán hiển thị phía trên thanh menu và bấm được.", "actual": "Thanh menu dưới cùng đè lên nút Thanh toán nên không bấm được."}
+cổng 1: QUA. Định tuyến: bug_ui, confidence 0.92 -> manual_checklist
+-> manual_checklist: out/T-103-manual.md

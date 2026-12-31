@@ -1,0 +1,28 @@
+Ticket T-105: Phân trang lặp đơn
+GET /orders với limit=2, offset=2 trả lại đơn số 2 vốn đã có ở trang đầu (limit=2, offset=0). Đúng ra trang hai phải là đơn 3 và 4, mã 200.
+
+bước 1 phân loại (1842 token): {"type": "bug_api", "confidence": 0.85, "summary": "GET /orders với offset=2 trả về đơn số 2, đơn đã xuất hiện ở trang đầu (offset=0), nên phân trang bị lặp dữ liệu.", "endpoint": "GET /orders", "steps": "1. Gọi GET /orders?limit=2&offset=0 và ghi lại danh sách đơn trả về (có đơn số 1 và 2).\n2. Gọi GET /orders?limit=2&offset=2.\n3. So sánh kết quả với bước 1.", "expected": "Mã 200. Trang hai (offset=2) trả về đơn số 3 và 4, không trùng với trang đầu.", "actual": "Mã 200. Trang hai trả về đơn số 2, đơn này đã có ở trang đầu nên bị lặp."}
+cổng 1: QUA. Định tuyến: bug_api, confidence 0.85 -> generate_test
+bước 2 viết test (2052 token):
+```python
+from shop.api import request
+
+
+def test_orders_pagination_offset_does_not_repeat_orders():
+    status_1, page_1 = request("GET", "/orders", {"limit": 2, "offset": 0})
+    status_2, page_2 = request("GET", "/orders", {"limit": 2, "offset": 2})
+
+    assert status_1 == 200
+    assert status_2 == 200
+
+    ids_page_1 = {order["id"] for order in page_1}
+    ids_page_2 = {order["id"] for order in page_2}
+
+    assert ids_page_1.isdisjoint(ids_page_2), (
+        f"Trang hai bị lặp đơn với trang đầu: {ids_page_1 & ids_page_2}"
+    )
+    assert ids_page_2 == {3, 4}
+```
+cổng 2a đọc code: QUA
+cổng 2b chạy thử: DỪNG, test pass trên code hiện tại, tức là KHÔNG tái hiện được lỗi trong ticket (1 passed in 0.01s). Các bước sau không chạy
+-> human_review: test pass trên code hiện tại, tức là KHÔNG tái hiện được lỗi trong ticket (1 passed in 0.01s)

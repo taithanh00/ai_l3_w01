@@ -1,0 +1,6 @@
+Ticket T-102: Lỗi rồi
+App bị lỗi, sửa gấp giúp mình với!!!
+
+bước 1 phân loại (1576 token): {"type": "uncertain", "confidence": 0.95, "summary": "Ticket chỉ nêu 'App bị lỗi' và yêu cầu sửa gấp, không có bước tái hiện, kết quả mong đợi, kết quả thực tế hay endpoint liên quan.", "endpoint": null, "steps": "Không được cung cấp trong ticket.", "expected": "Không được cung cấp trong ticket.", "actual": "Không được cung cấp trong ticket. Ticket chỉ ghi 'App bị lỗi'."}
+cổng 1: QUA. Định tuyến: uncertain, confidence 0.95 -> human_review
+-> human_review: uncertain, confidence 0.95: Ticket chỉ nêu 'App bị lỗi' và yêu cầu sửa gấp, không có bước tái hiện, kết quả mong đợi, kết quả thực tế hay endpoint liên quan.

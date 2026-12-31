@@ -1,0 +1,7 @@
+Ticket T-101: limit=0 vẫn trả về dữ liệu
+Gọi GET /orders với limit=0 thì API trả về cả 5 đơn, mã 200. Đúng ra limit=0 phải trả danh sách rỗng, mã 200. Lần nào cũng bị.
+CỐ Ý SỬA HỎNG đầu ra bước 1 (--break-step1)
+
+bước 1 phân loại (1704 token): {"type": "backend_problem", "confidence": 0.93, "summary": "GET /orders với limit=0 trả về 5 đơn thay vì danh sách rỗng, mã 200 (lỗi lặp lại mỗi lần).", "endpoint": "GET /orders", "steps": "Gọi GET /orders với tham số limit=0 (ví dụ: GET /orders?limit=0). Lặp lại nhiều lần, kết quả giống nhau.", "expected": "Mã 200 với danh sách đơn rỗng.", "actual": "Mã 200 nhưng trả về cả 5 đơn."}
+cổng 1: DỪNG, type 'backend_problem' không có trong danh mục ('bug_api', 'bug_ui', 'not_a_bug', 'uncertain'). Các bước sau không chạy
+-> human_review: type 'backend_problem' không có trong danh mục ('bug_api', 'bug_ui', 'not_a_bug', 'uncertain')
